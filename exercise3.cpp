@@ -21,6 +21,11 @@ void matmul_ex3(
     for (int ii = 0; ii < n; ii += block) {
         for (int kk = 0; kk < n; kk += block) {
             // TODO: loop over i and k within the block and call add_scaled_row
+            for (int i = ii; i < std::min(ii+block,n); ++i) {
+                for (int k = kk; k < std::min(kk+block,n); ++k) {
+                    add_scaled_row(B.data() + k*n, C.data() + i*n, A[i*n+k] , n);
+                }
+            }
         }
     }
 }
