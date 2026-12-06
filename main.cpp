@@ -14,8 +14,8 @@ using Kernel = void (*)(const Matrix&, const Matrix&, Matrix&, int);
 
 void matmul(const Matrix& A, const Matrix& B, Matrix& C, int n) {
     for (int i = 0; i < n; ++i) {
-        for (int j = 0; j < n; ++j) {
-            for (int k = 0; k < n; ++k) {
+         for (int k = 0; k < n; ++k) {
+            for (int j = 0; j < n; ++j) {
                 C[i*n+j] += A[i*n+k] * B[k*n+j];
             }
         }
