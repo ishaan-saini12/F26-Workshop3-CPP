@@ -25,6 +25,8 @@ void matmul(const Matrix& A, const Matrix& B, Matrix& C, int n) {
 void matmul_ex1(const Matrix&, const Matrix&, Matrix&, int);
 void matmul_ex2_scalar(const Matrix&, const Matrix&, Matrix&, int);
 void matmul_ex2_simd(const Matrix&, const Matrix&, Matrix&, int);
+void matmul_ex2(const Matrix&, const Matrix&, Matrix&, int);
+void matmul_ex3(const Matrix&, const Matrix&, Matrix&, int);
 
 struct Implementation {
     const char* name;
@@ -40,6 +42,11 @@ const std::vector<Implementation> implementations = {
 const std::vector<Implementation> implementations = {
     {"Scalar", matmul_ex2_scalar},
     {"SIMD enabled", matmul_ex2_simd}
+};
+#elif defined(EX3)
+const std::vector<Implementation> implementations = {
+    {"Unblocked (SIMD)", matmul_ex2},
+    {"Blocked (SIMD)", matmul_ex3}
 };
 #else
 const std::vector<Implementation> implementations = {
@@ -79,7 +86,7 @@ bool matches(const Matrix& actual, const Matrix& expected) {
 
 bool test() {
     std::mt19937 rng(42);
-    for (int n : {1, 3, 16, 31, 64, 65}) {
+    for (int n : {1, 3, 16, 31, 64, 65, 129}) {
         Matrix A = random_matrix(n, rng);
         Matrix B = random_matrix(n, rng);
         Matrix expected = reference(A, B, n);
@@ -150,6 +157,9 @@ int main(int argc, char** argv) {
     double baseline = 0.0;
 
     std::cout << "n = " << n << ", repetitions = " << reps << '\n';
+#if defined(EX3)
+    std::cout << "Block size = " << BLOCK_SIZE << '\n';
+#endif
     for (std::size_t i = 0; i < implementations.size(); ++i) {
         const auto& impl = implementations[i];
         double ms = benchmark(impl.kernel, A, B, C, n, reps);
