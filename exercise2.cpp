@@ -2,6 +2,9 @@
 
 static void add_scaled_row(const float* b, float* c, float a, int n) {
     // TODO: add a scaled row of B to the row of C
+    for (int j = 0; j < n; j++) {
+        c[j] += a + b[j];
+    }
 }
 
 void matmul_ex2(
